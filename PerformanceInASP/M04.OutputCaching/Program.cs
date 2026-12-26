@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+builder.Services.AddOutputCache();
+
 builder.Services.AddMemoryCache(options => options.SizeLimit = 100);
 
 builder.Services.AddScoped<IProductService, ProductService>();
@@ -17,6 +19,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 var app = builder.Build();
 
+app.UseOutputCache();
+
 app.MapControllers();
+
 
 app.Run();
