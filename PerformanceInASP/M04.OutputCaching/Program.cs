@@ -6,7 +6,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddOutputCache();
+builder.Services.AddOutputCache(options =>
+{
+    // options.DefaultExpirationTimeSpan = TimeSpan.FromMinutes(10);
+    // options.MaximumBodySize = 64 * 1024;
+    // options.SizeLimit = 100 * 1024 * 1024; // 100 mb
+    // options.UseCaseSensitivePaths = false;
+});
 
 builder.Services.AddMemoryCache(options => options.SizeLimit = 100);
 
@@ -22,6 +28,15 @@ var app = builder.Build();
 app.UseOutputCache();
 
 app.MapControllers();
+
+app.MapGet("/api/products-mn", async (IProductService productService, int page = 1, int pageSize = 10) =>
+{
+    Console.WriteLine("Minimal Endpoint visited");
+
+    var PagedResult = await productService.GetProductsAsync(page, pageSize);
+
+    return Results.Ok(PagedResult);
+}).CacheOutput(options => options.Expire(TimeSpan.FromSeconds(10)));
 
 
 app.Run();
