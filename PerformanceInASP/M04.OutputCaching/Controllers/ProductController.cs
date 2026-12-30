@@ -22,7 +22,9 @@ public class ProductsController(IProductService productService) : ControllerBase
     }
 
     [HttpGet("{productId:int}", Name = nameof(GetById))]
-    [OutputCache(VaryByRouteValueNames = ["productId"], Duration = 10)]
+    // [OutputCache(VaryByRouteValueNames = ["productId"], Duration = 10)]
+    [OutputCache(PolicyName = "Single-Product")]
+
     public async Task<ActionResult<ProductResponse>> GetById(int productId)
     {
         Console.WriteLine("Controller Action (Get By Id) visited");

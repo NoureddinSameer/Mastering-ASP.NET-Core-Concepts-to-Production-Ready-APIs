@@ -12,9 +12,12 @@ builder.Services.AddOutputCache(options =>
     // options.MaximumBodySize = 64 * 1024;
     // options.SizeLimit = 100 * 1024 * 1024; // 100 mb
     // options.UseCaseSensitivePaths = false;
+    options.AddPolicy("Single-Product", builder =>
+    {
+        builder.SetVaryByRouteValue(["productId"]).Expire(TimeSpan.FromSeconds(10));
+    });
 });
 
-builder.Services.AddMemoryCache(options => options.SizeLimit = 100);
 
 builder.Services.AddScoped<IProductService, ProductService>();
 
@@ -50,9 +53,8 @@ app.MapGet("/api/products-mn/{productId:int}", async (
     return response is null
         ? Results.NotFound($"Product with Id '{productId}' not found")
         : Results.Ok(response);
-}).CacheOutput(options =>
-    options.SetVaryByRouteValue(["productId"])
-           .Expire(TimeSpan.FromSeconds(10))
-);
+}).CacheOutput("Single-Product");
+//.CacheOutput(options => options.SetVaryByRouteValue(["productId"]).Expire(TimeSpan.FromSeconds(10))
+
 
 app.Run();
