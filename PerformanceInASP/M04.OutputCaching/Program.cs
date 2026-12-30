@@ -39,4 +39,21 @@ app.MapGet("/api/products-mn", async (IProductService productService, int page =
 }).CacheOutput(options => options.Expire(TimeSpan.FromSeconds(10)));
 
 
+app.MapGet("/api/products-mn/{productId:int}", async (
+    int productId,
+    IProductService productService) =>
+{
+    Console.WriteLine("Minimal Api (Get By Id) visited");
+
+    var response = await productService.GetProductByIdAsync(productId);
+
+    return response is null
+        ? Results.NotFound($"Product with Id '{productId}' not found")
+        : Results.Ok(response);
+}).CacheOutput(options =>
+    options.SetVaryByRouteValue(["productId"])
+           .Expire(TimeSpan.FromSeconds(10))
+);
+
+
 app.Run();
