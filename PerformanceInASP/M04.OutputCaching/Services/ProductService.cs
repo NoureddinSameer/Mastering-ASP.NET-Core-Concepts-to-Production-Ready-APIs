@@ -17,6 +17,7 @@ public class ProductService(AppDbContext context) : IProductService
         pageSize = Math.Clamp(pageSize, 1, 10);
 
         var entities = await context.Products
+            .OrderBy(p => p.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync();

@@ -11,8 +11,11 @@ namespace M04.OutputCaching.Controllers;
 public class ProductsController(IProductService productService) : ControllerBase
 {
     [HttpGet]
+    [OutputCache(Duration = 10)]
     public async Task<IActionResult> Get(int page = 1, int pageSize = 10)
     {
+        Console.WriteLine("Controller Action visited");
+
         var PagedResult = await productService.GetProductsAsync(page, pageSize);
 
         return Ok(PagedResult);
@@ -21,7 +24,6 @@ public class ProductsController(IProductService productService) : ControllerBase
     [HttpGet("{productId:int}", Name = nameof(GetById))]
     public async Task<ActionResult<ProductResponse>> GetById(int productId)
     {
-
         var response = await productService.GetProductByIdAsync(productId);
         if (response is null)
             return NotFound($"Product with Id '{productId}' not found");
@@ -47,6 +49,7 @@ public class ProductsController(IProductService productService) : ControllerBase
     public async Task<IActionResult> Delete(int productId)
     {
         await productService.DeleteProductAsync(productId);
+
 
         return NoContent();
     }

@@ -3,6 +3,12 @@
 @productId = 2
 
 ###
+GET {{baseUrl}}/api/products
+
+###
+GET {{baseUrl}}/api/products-mn
+
+###
 GET {{baseUrl}}/api/products-mn?page=1&pageSize=10
 
 ###
