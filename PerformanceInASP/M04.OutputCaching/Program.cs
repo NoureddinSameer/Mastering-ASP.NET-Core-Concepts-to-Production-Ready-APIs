@@ -36,8 +36,8 @@ app.MapGet("/api/products-mn", async (IProductService productService, int page =
     var PagedResult = await productService.GetProductsAsync(page, pageSize);
 
     return Results.Ok(PagedResult);
-}).CacheOutput(options => options.Expire(TimeSpan.FromSeconds(10)));
-
+}).CacheOutput(options => options.Expire(TimeSpan.FromSeconds(10))
+.SetVaryByQuery(["page", "pageSize"]));
 
 app.MapGet("/api/products-mn/{productId:int}", async (
     int productId,
@@ -54,6 +54,5 @@ app.MapGet("/api/products-mn/{productId:int}", async (
     options.SetVaryByRouteValue(["productId"])
            .Expire(TimeSpan.FromSeconds(10))
 );
-
 
 app.Run();

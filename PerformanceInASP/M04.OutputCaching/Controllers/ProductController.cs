@@ -11,7 +11,7 @@ namespace M04.OutputCaching.Controllers;
 public class ProductsController(IProductService productService) : ControllerBase
 {
     [HttpGet]
-    [OutputCache(Duration = 10)]
+    [OutputCache(Duration = 10, VaryByQueryKeys = ["page", "pageSize"])]
     public async Task<IActionResult> Get(int page = 1, int pageSize = 10)
     {
         Console.WriteLine("Controller Action visited");
