@@ -15,6 +15,7 @@ builder.Services.AddOutputCache(options =>
     options.AddPolicy("Single-Product", builder =>
     {
         builder.SetVaryByRouteValue(["productId"]).Expire(TimeSpan.FromSeconds(10));
+        builder.Tag(["products"]);
     });
 });
 
