@@ -8,7 +8,7 @@ namespace M04.OutputCaching.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProductsController(IProductService productService) : ControllerBase
+public class ProductsController(IProductService productService, IOutputCacheStore cache) : ControllerBase
 {
     [HttpGet]
     [OutputCache(Duration = 10, VaryByQueryKeys = ["page", "pageSize"])]
@@ -54,6 +54,8 @@ public class ProductsController(IProductService productService) : ControllerBase
     public async Task<IActionResult> Delete(int productId)
     {
         await productService.DeleteProductAsync(productId);
+
+        await cache.EvictByTagAsync("products", default);
 
         return NoContent();
     }

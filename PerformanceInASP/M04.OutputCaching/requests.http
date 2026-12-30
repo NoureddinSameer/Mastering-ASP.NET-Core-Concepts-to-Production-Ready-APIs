@@ -1,6 +1,6 @@
 @baseUrl = https://localhost:7062
 
-@productId = 2
+@productId = 3
 
 ###
 GET {{baseUrl}}/api/products
