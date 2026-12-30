@@ -1,6 +1,6 @@
 @baseUrl = https://localhost:7062
 
-@productId = 2
+@productId = 1
 
 ###
 GET {{baseUrl}}/api/products
@@ -13,6 +13,9 @@ GET {{baseUrl}}/api/products-mn?page=1&pageSize=10
 
 ###
 GET {{baseUrl}}/api/products/{{productId}}
+
+###
+GET {{baseUrl}}/api/products-mn/{{productId}}
 
 ###
 POST {{baseUrl}}/api/products
