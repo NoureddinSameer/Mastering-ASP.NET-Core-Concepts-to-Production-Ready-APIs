@@ -4,7 +4,9 @@
 ###
 GET {{baseUrl}}/api/products?page=1&pageSize=10
 
-
+###
+GET {{baseUrl}}/api/products?page=1&pageSize=10
+Cache-Control: no-cache
 
 ###
 GET {{baseUrl}}/api/products/{{productId}}

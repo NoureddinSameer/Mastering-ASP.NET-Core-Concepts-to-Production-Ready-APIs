@@ -10,7 +10,7 @@ namespace M05.ResponseCaching.Controllers;
 public class ProductsController(IProductService productService) : ControllerBase
 {
     [HttpGet]
-    [ResponseCache(Duration = 20, Location = ResponseCacheLocation.None, NoStore = true)]
+    [ResponseCache(Duration = 20, Location = ResponseCacheLocation.Any, NoStore = true)]
     public async Task<IActionResult> Get(int page = 1, int pageSize = 10)
     {
         Console.WriteLine("Controller Action visited");
