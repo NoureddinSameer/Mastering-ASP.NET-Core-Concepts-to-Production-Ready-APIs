@@ -1,9 +1,9 @@
 @baseUrl = https://localhost:7062
-@productId = 1
+@productId = 2
 
 ###
 GET {{baseUrl}}/api/products?page=1&pageSize=10
-Cache-Control: no-cache
+
 
 
 ###
