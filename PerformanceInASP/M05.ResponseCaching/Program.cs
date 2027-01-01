@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+builder.Services.AddResponseCaching();
+
 builder.Services.AddScoped<IProductService, ProductService>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -16,6 +18,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 var app = builder.Build();
 
 app.MapControllers();
+
+app.UseResponseCaching();
 
 app.MapGet("/api/products-mn", async (IProductService productService, int page = 1, int pageSize = 10) =>
 {
